@@ -1,0 +1,20 @@
+{
+  "name": "@modus/agent-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --import tsx src/**/*.test.ts"
+  },
+  "dependencies": {
+    "@modus/shared-types": "*",
+    "@openai/agents": "^0.4.14",
+    "openai": "^6.22.0",
+    "zod": "^4.1.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4"
+  }
+}

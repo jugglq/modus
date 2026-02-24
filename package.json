@@ -1,0 +1,24 @@
+{
+  "name": "modus",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "dev": "concurrently -k -n API,WORKER,WEB -c green,blue,magenta \"npm run dev --workspace @modus/api\" \"npm run dev --workspace @modus/worker\" \"npm run dev --workspace @modus/web\"",
+    "test:provider": "bash ./scripts/provider-smoke.sh",
+    "db:migrate": "bash ./scripts/db-migrate.sh"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "concurrently": "^9.2.0",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.2"
+  }
+}
